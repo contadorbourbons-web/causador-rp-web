@@ -1,10 +1,10 @@
 name: Publicar pagina RP
 
-# Publica la página de Causador RP en GitHub Pages desde sitio/paquete.b64 (lo prepara Claude).
-# Esta página no tiene datos: los datos están cifrados en el repositorio privado causador-rp.
+# Publica la pagina de Causador RP en GitHub Pages desde sitio/pagina.b64 (lo prepara Claude).
+# Esta pagina no tiene datos: los datos estan cifrados en el repositorio privado causador-rp.
 on:
   push:
-    paths: ['sitio/paquete.b64']
+    paths: ['sitio/**']
   workflow_dispatch:
 
 permissions:
@@ -27,7 +27,9 @@ jobs:
       - name: Desempacar la pagina
         run: |
           mkdir -p _sitio
-          base64 -d sitio/paquete.b64 > /tmp/p.txz
+          f=$(ls -t sitio/*.b64 | head -1)
+          echo "Paquete: $f"
+          base64 -d "$f" > /tmp/p.txz
           tar -xJf /tmp/p.txz -C _sitio
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
